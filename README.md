@@ -12,4 +12,5 @@ https://kairo-terminal-dashboard.vercel.app
 - Wallet score: `https://score.kairo.win/score/{wallet}`
 - Miner and token balances: Solana mainnet RPC
 
+USD estimates use the live KAIRO price from the metrics endpoint.
 Watched addresses and recent addresses are stored locally in each browser.

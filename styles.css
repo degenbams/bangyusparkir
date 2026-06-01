@@ -584,6 +584,15 @@ button:disabled,
   overflow-wrap: anywhere;
 }
 
+.usd-value {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
 .factors {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -99,7 +99,24 @@ function fmtKairo(n, digits = 4) {
 function fmtUsd(n) {
   if (n == null || !Number.isFinite(Number(n))) return "--";
   const v = Number(n);
+  if (v === 0) return "$0";
   return v < 0.01 ? `$${v.toPrecision(2)}` : `$${v.toLocaleString(undefined, { maximumFractionDigits: 4 })}`;
+}
+
+function kairoUsdRate() {
+  const price = Number(state.metrics?.kairoUsd);
+  return Number.isFinite(price) && price > 0 ? price : null;
+}
+
+function fmtKairoUsdEstimate(kairo, suffix = "") {
+  const price = kairoUsdRate();
+  const amount = Number(kairo);
+  if (!price || !Number.isFinite(amount)) return "USD estimate pending";
+  return `~ ${fmtUsd(amount * price)}${suffix}`;
+}
+
+function usdEstimateLine(kairo, suffix = "") {
+  return `<small class="usd-value">${fmtKairoUsdEstimate(kairo, suffix)}</small>`;
 }
 
 function fmtTime(ts) {
@@ -595,11 +612,11 @@ function renderAccounts() {
             <span class="badge ${status}">${badge}</span>
           </div>
           <div class="account-metrics">
-            <div><span>claimable mined</span><strong>${fmtKairo(claimable, 5)}</strong></div>
-            <div><span>projected / day</span><strong>${fmtKairo(projected, 3)}</strong></div>
+            <div><span>claimable mined</span><strong>${fmtKairo(claimable, 5)}</strong>${usdEstimateLine(claimable)}</div>
+            <div><span>projected / day</span><strong>${fmtKairo(projected, 3)}</strong>${usdEstimateLine(projected, " / day")}</div>
             <div><span>effective hash</span><strong>${fmt(effHr)}</strong></div>
             <div><span>full hash</span><strong>${fmt(baseHr)}</strong></div>
-            <div><span>wallet balance</span><strong>${fmtKairo(data.tokenBalance, 4)}</strong></div>
+            <div><span>wallet balance</span><strong>${fmtKairo(data.tokenBalance, 4)}</strong>${usdEstimateLine(data.tokenBalance)}</div>
             <div><span>settled accrued</span><strong>${fmtKairo(accrued, 5)}</strong></div>
             <div><span>joined</span><strong>${miner ? fmtTime(miner.joinedTs) : "--"}</strong></div>
             <div><span>last topoff</span><strong>${miner ? fmtTime(miner.lastTopupTs) : "--"}</strong></div>
@@ -646,9 +663,10 @@ function renderTotals() {
 
   els.accountTotals.innerHTML = [
     metric("accounts", fmt(state.accounts.length), `${fmt(mining)} mining`),
-    metric("total claimable", fmtKairo(claimable, 5), "watchlist"),
-    metric("total projected", fmtKairo(projected, 3), "per day"),
-    metric("total balance", fmtKairo(balance, 4), "current wallet holdings"),
+    metric("total claimable", fmtKairo(claimable, 5), fmtKairoUsdEstimate(claimable)),
+    metric("total projected", fmtKairo(projected, 3), fmtKairoUsdEstimate(projected, " / day")),
+    metric("total balance", fmtKairo(balance, 4), fmtKairoUsdEstimate(balance)),
+    metric("est. total value", fmtKairo(claimable + balance, 4), fmtKairoUsdEstimate(claimable + balance)),
     metric("effective hash", fmt(effHash), "watchlist"),
     metric("network share", `${fmt(state.metrics?.totalHashRate ? (effHash / state.metrics.totalHashRate) * 100 : 0, 5)}%`),
   ].join("");
