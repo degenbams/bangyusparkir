@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kairo Terminal Dashboard</title>
+    <meta
+      name="description"
+      content="Dashboard terminal live untuk melihat statistik Kairo dan detail mining per akun."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <img src="https://www.kairo.win/logo.png" alt="Kairo" />
+        <div>
+          <span class="eyebrow">KAIRO :: TERMINAL</span>
+          <h1>$KAIRO mining dashboard</h1>
+        </div>
+      </div>
+      <div class="status-strip" aria-live="polite">
+        <span id="syncStatus" class="status-dot">booting</span>
+        <span id="lastSync">sync --</span>
+        <span>source 1:1</span>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="terminal-window hero-window" aria-labelledby="networkTitle">
+        <div class="titlebar">
+          <span class="light red"></span>
+          <span class="light amber"></span>
+          <span class="light green"></span>
+          <span id="networkTitle">NETWORK :: LIVE</span>
+        </div>
+        <div class="window-body">
+          <div class="ticker-line">
+            <span>$ fetch https://score.kairo.win/metrics</span>
+            <span id="blockId">block --</span>
+          </div>
+          <div id="networkGrid" class="metric-grid" aria-live="polite"></div>
+          <div class="chart-row">
+            <div>
+              <div class="chart-head">
+                <span>hourly fees</span>
+                <strong id="feesTotal">-- SOL</strong>
+              </div>
+              <svg id="feesChart" class="sparkline" viewBox="0 0 640 160" role="img" aria-label="Hourly Kairo fees"></svg>
+            </div>
+            <div>
+              <div class="chart-head">
+                <span>hourly burns</span>
+                <strong id="burnTotal">-- KAIRO</strong>
+              </div>
+              <svg id="burnChart" class="sparkline" viewBox="0 0 640 160" role="img" aria-label="Hourly Kairo burns"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="console-layout">
+        <form id="walletForm" class="terminal-window input-window">
+          <div class="titlebar">
+            <span class="light red"></span>
+            <span class="light amber"></span>
+            <span class="light green"></span>
+            <span>ACCOUNTS :: WATCHLIST</span>
+          </div>
+          <div class="window-body">
+            <label for="walletInput">$ accounts --watch</label>
+            <textarea
+              id="walletInput"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              rows="7"
+              placeholder="Paste one or more Solana wallet addresses..."
+            ></textarea>
+            <div class="button-row">
+              <button type="submit">run scan</button>
+              <button type="button" id="refreshBtn">refresh</button>
+              <button type="button" id="clearBtn">clear</button>
+              <button type="button" id="autoBtn" aria-pressed="true">auto on</button>
+            </div>
+            <div class="watchlist-tools">
+              <div class="saved-head">
+                <span>$ recent --local</span>
+                <span id="recentCount">0 recent</span>
+              </div>
+              <div id="recentAccounts" class="saved-watchlists" aria-live="polite"></div>
+            </div>
+            <details class="config">
+              <summary>RPC</summary>
+              <label for="rpcInput">$ rpc --endpoint</label>
+              <input id="rpcInput" type="url" autocomplete="off" spellcheck="false" />
+            </details>
+          </div>
+        </form>
+
+        <section class="terminal-window totals-window" aria-labelledby="totalsTitle">
+          <div class="titlebar">
+            <span class="light red"></span>
+            <span class="light amber"></span>
+            <span class="light green"></span>
+            <span id="totalsTitle">WATCHLIST :: TOTALS</span>
+          </div>
+          <div class="window-body">
+            <div id="accountTotals" class="metric-grid compact"></div>
+            <pre id="eventLog" class="event-log" aria-live="polite"></pre>
+          </div>
+        </section>
+      </section>
+
+      <section class="terminal-window accounts-window" aria-labelledby="accountsTitle">
+        <div class="titlebar">
+          <span class="light red"></span>
+          <span class="light amber"></span>
+          <span class="light green"></span>
+          <span id="accountsTitle">ACCOUNTS :: DETAILS</span>
+        </div>
+        <div class="window-body">
+          <div id="accountsList" class="accounts-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
